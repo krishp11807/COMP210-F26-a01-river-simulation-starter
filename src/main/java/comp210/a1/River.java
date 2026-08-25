@@ -76,7 +76,9 @@ public class River {
      * separate counter.
      */
     public void viewRiver() {
-        // TODO Part I, step 3.2
+        System.out.println("~~~ Day " + this.day + ": ~~~");
+        System.out.println("Fish population: " + this.fish.size());
+        System.out.println("Bear population: " + this.bears.size());
     }
 
     /**
@@ -108,7 +110,9 @@ public class River {
      * Part I, step 4.2. Call oneRiverDay() seven times.
      */
     public void oneRiverWeek() {
-        // TODO Part I, step 4.2
+        for (int i = 0; i < 7; i++) {
+            this.oneRiverDay();
+        }
     }
 
     /**
@@ -119,7 +123,21 @@ public class River {
      * list of the survivors, then point the field at the new list.
      */
     public void checkAges() {
-        // TODO Part II, step 1.1
+        ArrayList<Fish> newFish = new ArrayList<>();
+        for (Fish f : this.fish) {
+            if (f.getAge() <= 3) {
+                newFish.add(f);
+            }
+        }
+        this.fish = newFish;
+
+        ArrayList<Bear> newBears = new ArrayList<>();
+        for (Bear bear : this.bears) {
+            if (bear.getAge() <= 5) {
+                newBears.add(bear);
+            }
+        }
+        this.bears = newBears;
     }
 
     /**
@@ -131,7 +149,9 @@ public class River {
      * @param amount how many fish to remove
      */
     public void removeFish(int amount) {
-        // TODO Part II, step 1.2
+        for (int i = 0; i < amount; i++) {
+            this.fish.remove(0);
+        }
     }
 
     /**
@@ -142,7 +162,12 @@ public class River {
      * Part II, step 2.3.
      */
     public void bearsEating() {
-        // TODO Part II, step 2.3
+        for (Bear bear : this.bears) {
+            if (this.fish.size() >= 5) {
+                this.removeFish(3);
+                bear.eat(3);
+            }
+        }
     }
 
     /**
@@ -152,7 +177,13 @@ public class River {
      * Part II, step 2.4.
      */
     public void checkHunger() {
-        // TODO Part II, step 2.4
+        ArrayList<Bear> newBears = new ArrayList<>();
+        for (Bear bear : this.bears) {
+            if (bear.getHungerScore() >= 0) {
+                newBears.add(bear);
+            }
+        }
+        this.bears = newBears;
     }
 
     /**
@@ -162,7 +193,10 @@ public class River {
      * Part II, step 3.1.
      */
     public void repopulateBears() {
-        // TODO Part II, step 3.1
+        int numNewBears = this.bears.size() / 2;
+        for (int i = 0; i < numNewBears; i++) {
+            this.bears.add(new Bear());
+        }
     }
 
     /**
@@ -172,6 +206,9 @@ public class River {
      * Part II, step 3.2.
      */
     public void repopulateFish() {
-        // TODO Part II, step 3.2
+        int numNewFish = (this.fish.size() / 2) * 4;
+        for (int i = 0; i < numNewFish; i++) {
+            this.fish.add(new Fish());
+        }
     }
 }

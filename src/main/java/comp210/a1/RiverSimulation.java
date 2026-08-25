@@ -9,10 +9,10 @@ package comp210.a1;
 public class RiverSimulation {
 
     public static void main(String[] args) {
-        // TODO Part I, step 3.1: make a River named myRiver with 10 fish and 2 bears
+        River myRiver = new River(10, 2);
 
-        // TODO Part I, step 3.3: call viewRiver() on it
+        myRiver.viewRiver();
 
-        // TODO Part I, step 4.3: call oneRiverWeek() on it
+        myRiver.oneRiverWeek();
     }
 }

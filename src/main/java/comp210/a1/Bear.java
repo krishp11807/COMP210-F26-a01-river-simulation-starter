@@ -29,7 +29,8 @@ public class Bear {
      * values is one you can read without knowing that rule.)
      */
     public Bear() {
-        // TODO Part I, step 1.1
+        this.age = 0;
+        this.hungerScore = 0;
     }
 
     /** @return this bear's age in days */
@@ -47,8 +48,8 @@ public class Bear {
      * you reach Part II, one point hungrier.
      */
     public void oneDay() {
-        // TODO Part I, step 1.2: age goes up by 1
-        // TODO Part II, step 2.1: hungerScore goes down by 1
+        this.age += 1;
+        this.hungerScore -= 1;
     }
 
     /**
@@ -57,6 +58,6 @@ public class Bear {
      * @param numFish how many fish were eaten
      */
     public void eat(int numFish) {
-        // TODO Part II, step 2.2
+        this.hungerScore += numFish;
     }
 }
