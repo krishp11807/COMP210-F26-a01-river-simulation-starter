@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>edu.unc.comp210</groupId>
+  <artifactId>assignment-01</artifactId>
+  <version>1.0</version>
+  <packaging>jar</packaging>
+  <name>COMP210 A1 River Simulation</name>
+
+  <!--
+    This file is here so IntelliJ recognizes the folder as a project and sets
+    up src/main/java as the place your code lives. The one thing it downloads
+    is JUnit, which the autograder's tests build against; IntelliJ fetches it
+    for you the first time it imports the project. You do not write any tests
+    yourself.
+  -->
+  <properties>
+    <maven.compiler.release>17</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <exec.mainClass>comp210.a1.RiverSimulation</exec.mainClass>
+    <junit.version>5.11.4</junit.version>
+  </properties>
+
+  <dependencies>
+    <!-- JUnit 5, which the autograder's tests build against. Test scope: not
+         part of the program itself, only of the tests that check it. -->
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <version>${junit.version}</version>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <!-- Optional: "mvn exec:java" runs RiverSimulation from a terminal. -->
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>exec-maven-plugin</artifactId>
+        <version>3.5.0</version>
+        <configuration>
+          <mainClass>${exec.mainClass}</mainClass>
+        </configuration>
+      </plugin>
+
+      <!-- Surefire is what runs the tests. Pinned to a 3.x version because the
+           old default does not know how to run JUnit 5. -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <version>3.5.2</version>
+      </plugin>
+    </plugins>
+  </build>
+</project>
